@@ -1,0 +1,69 @@
+name: "ForgingStack Mandate Check"
+description: "Check an agent's mandate before it acts in your pipeline. One call returns a pass or fail decision plus a hash-chained receipt."
+author: "ForgingStack"
+branding:
+  icon: "shield"
+  color: "gray-dark"
+inputs:
+  api-key:
+    description: "Your ForgingStack Mandate Check API key, from a repository secret. Get a free key with 100 starter credits on the product page."
+    required: true
+  agent-id:
+    description: "The agent asking to act."
+    required: true
+  principal:
+    description: "Who the agent acts for."
+    required: true
+  action:
+    description: "The action the agent is about to take, for example deploy or read:ledger."
+    required: true
+  allowed-actions:
+    description: "Comma separated list of actions the mandate allows."
+    required: true
+  expires-at:
+    description: "When the mandate expires, ISO 8601, for example 2027-01-01T00:00:00Z."
+    required: true
+  mandate-agent-id:
+    description: "Agent named in the mandate. Defaults to agent-id."
+    required: false
+  mandate-principal:
+    description: "Principal named in the mandate. Defaults to principal."
+    required: false
+  scope:
+    description: "Optional mandate scope string."
+    required: false
+  fail-on-deny:
+    description: "Fail the step when the decision is not pass."
+    required: false
+    default: "true"
+  api-url:
+    description: "Mandate Check service address. Leave at the default unless you were told otherwise."
+    required: false
+    default: "https://forgingstack-mandate-check.jkbattles.workers.dev"
+outputs:
+  decision:
+    description: "pass or fail"
+  reason:
+    description: "The reason code, for example action_within_mandate or action_not_in_mandate"
+  receipt-id:
+    description: "The service-wide receipt id for this check"
+  receipt-hash:
+    description: "The hash of this receipt, chained to the receipt before it"
+runs:
+  using: "composite"
+  steps:
+    - name: Check the mandate
+      shell: bash
+      env:
+        MC_API_KEY: ${{ inputs.api-key }}
+        MC_AGENT_ID: ${{ inputs.agent-id }}
+        MC_PRINCIPAL: ${{ inputs.principal }}
+        MC_ACTION: ${{ inputs.action }}
+        MC_ALLOWED_ACTIONS: ${{ inputs.allowed-actions }}
+        MC_EXPIRES_AT: ${{ inputs.expires-at }}
+        MC_MANDATE_AGENT_ID: ${{ inputs.mandate-agent-id }}
+        MC_MANDATE_PRINCIPAL: ${{ inputs.mandate-principal }}
+        MC_SCOPE: ${{ inputs.scope }}
+        MC_FAIL_ON_DENY: ${{ inputs.fail-on-deny }}
+        MC_API_URL: ${{ inputs.api-url }}
+      run: python3 "${{ github.action_path }}/check.py"
