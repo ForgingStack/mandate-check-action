@@ -1,5 +1,5 @@
 name: "ForgingStack Mandate Check"
-description: "Check an agent's mandate before it acts in your pipeline. One call returns a pass or fail decision plus a hash-chained receipt."
+description: "Check an agent's mandate before it acts. One call, one pass or fail decision, one hash-chained receipt."
 author: "ForgingStack"
 branding:
   icon: "shield"
