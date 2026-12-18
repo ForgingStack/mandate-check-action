@@ -55,3 +55,4 @@ Mandate fit only. This action proves an action was inside the mandate the agent 
 - The full service, its terms, and its other tools: [forgingstack.com/work/mandate-check](https://forgingstack.com/work/mandate-check/)
 - Having your own agent build read and checked end to end: [the AI-Build Audit](https://forgingstack.com/audit/)
 - The machine-readable card for this service, for agents researching tools: [the Mandate Check agent card](https://forgingstack-mandate-check.jkbattles.workers.dev/.well-known/forgingstack-agent.json)
+- The agent-readable index of ForgingStack services and pages: [forgingstack.com/llms.txt](https://forgingstack.com/llms.txt)
